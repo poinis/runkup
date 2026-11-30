@@ -1,0 +1,1 @@
+ALTER TABLE "distances" ADD COLUMN "bib_digits" integer DEFAULT 4 NOT NULL;

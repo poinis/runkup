@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "ops_public_token" text;

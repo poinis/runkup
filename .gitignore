@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env
+.env.local
+uploads/
+.pg-test/
+tsconfig.tsbuildinfo
+.pg-dev/
+.next-test/
+next-env.d.ts
+uploads/
+public/vendor/maplibre-gl-worker-*.mjs

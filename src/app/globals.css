@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* RunKup design tokens — สีจากโลโก้: กรมท่า / ส้ม / เขียวมะนาว / ฟ้า
+   ความหมายสี: ส้ม = แข่ง (ยืนยันโดยผู้จัด), เขียวมะนาว = ซ้อม, กรมท่า = พื้น/ตัวหนังสือ
+   ชื่อ token คงเดิม (bone/ink/track/bib) แต่ค่าเปลี่ยนตามโหมด light/dark ผ่าน html[data-theme] */
+@theme {
+  --color-bone: var(--rk-bg);
+  --color-bone-2: var(--rk-line);
+  --color-surface: var(--rk-surface);
+  --color-surface-2: var(--rk-surface-2);
+  --color-ink: var(--rk-text);
+  --color-ink-2: var(--rk-text-2);
+  --color-smoke: var(--rk-muted);
+  --color-track: var(--rk-primary);
+  --color-track-2: var(--rk-primary-2);
+  --color-track-soft: var(--rk-primary-soft);
+  --color-primary-fg: var(--rk-on-primary);
+  --color-bib: #ff6a13;
+  --color-bib-2: #e85a00;
+  --color-bib-soft: var(--rk-orange-soft);
+  /* สีตัวหนังสือส้ม/ฟ้า แยกจากสีพื้นปุ่ม: โหมดสว่างเข้มขึ้นให้ผ่าน WCAG AA 4.5:1 */
+  --color-bib-ink: var(--rk-bib-ink);
+  --color-sky-ink: var(--rk-sky-ink);
+  --color-lime: #8cf53b;
+  --color-lime-ink: var(--rk-lime-ink);
+  --color-lime-soft: var(--rk-lime-soft);
+  --color-sky: #0d67db;
+  --color-navy: #0a1130;
+  --color-danger: var(--rk-danger);
+  --color-danger-soft: var(--rk-danger-soft);
+  --color-danger-strong: #c0392b; /* พื้นปุ่มอันตรายที่ใช้ตัวขาว ทั้งสองโหมด */
+
+  --font-sans: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  --font-display: "Kanit", "IBM Plex Sans Thai", system-ui, sans-serif;
+
+  --radius-card: 18px;
+}
+
+/* โหมดสว่าง (ค่าเริ่มต้น) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --rk-bg: #f5f6fa;
+  --rk-surface: #ffffff;
+  --rk-surface-2: #eceef5;
+  --rk-line: #e3e6ef;
+  --rk-text: #0a1130;
+  --rk-text-2: #2a356a;
+  --rk-muted: #5e6887;
+  --rk-primary: #1b2a6b;
+  --rk-primary-2: #0a1130;
+  --rk-primary-soft: #e4e8f7;
+  --rk-on-primary: #ffffff;
+  --rk-orange-soft: #ffe9db;
+  --rk-lime-ink: #297b24;
+  --rk-lime-soft: #e6f9d8;
+  --rk-danger: #ba372a;
+  --rk-bib-ink: #bb4500;
+  --rk-sky-ink: #0d67db;
+  --rk-danger-soft: #fae0dc;
+}
+
+/* โหมดมืด — พื้นกรมท่าเข้มตามโลโก้ ปุ่มหลักเป็นเขียวมะนาว */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --rk-bg: #0a1130;
+  --rk-surface: #141c42;
+  --rk-surface-2: #1c2650;
+  --rk-line: #223060;
+  --rk-text: #f3f2ec;
+  --rk-text-2: #d6dbee;
+  --rk-muted: #a9b2d6;
+  --rk-primary: #8cf53b;
+  --rk-primary-2: #a9ff63;
+  --rk-primary-soft: #16302a;
+  --rk-on-primary: #0a1130;
+  --rk-orange-soft: #3d2a1c;
+  --rk-lime-ink: #8cf53b;
+  --rk-lime-soft: #16302a;
+  --rk-danger: #ff7b6b;
+  --rk-bib-ink: #ff6a13;
+  --rk-sky-ink: #4290f4;
+  --rk-danger-soft: #4a1f1a;
+}
+
+/* กฎระดับ element ต้องอยู่ใน @layer base ไม่งั้นชนะ utility ของ Tailwind (unlayered > layered) */
+@layer base {
+html,
+body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* หัวข้อและตัวเลขใหญ่ใช้ Kanit หนา */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* ฟอร์มพื้นฐาน: select/option ต้องอ่านได้ทุก OS/ทุกโหมด */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+select,
+option {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  color-scheme: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bib-ink);
+  outline-offset: 2px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* การ์ด BIB: ขอบส้มหนา + รอยเจาะมุม 4 จุดเหมือนป้ายติดเข็มกลัด */
+.bib-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 2px solid var(--color-bib);
+  border-radius: 14px;
+}
+.bib-card::before,
+.bib-card::after,
+.bib-card > .bib-hole::before,
+.bib-card > .bib-hole::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-bone);
+  border: 2px solid var(--color-bib);
+}
+.bib-card::before {
+  top: 10px;
+  left: 10px;
+}
+.bib-card::after {
+  top: 10px;
+  right: 10px;
+}
+.bib-card > .bib-hole::before {
+  bottom: 10px;
+  left: 10px;
+}
+.bib-card > .bib-hole::after {
+  bottom: 10px;
+  right: 10px;
+}
+
+/* พื้นหลังตารางแผนที่ (ใช้แทนรูปแผนที่ในการ์ดที่ยังไม่มี GPS) */
+.map-grid {
+  background-color: var(--color-surface-2);
+  background-image: linear-gradient(var(--color-bone-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-bone-2) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* โลโก้ PNG 2 เวอร์ชัน สลับตามโหมด */
+.logo-dark {
+  display: none !important;
+}
+[data-theme="dark"] .logo-light {
+  display: none !important;
+}
+[data-theme="dark"] .logo-dark {
+  display: block !important;
+}

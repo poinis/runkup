@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD COLUMN "ops_enabled_at" timestamp with time zone;

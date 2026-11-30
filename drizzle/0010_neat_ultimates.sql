@@ -1,0 +1,1 @@
+ALTER TABLE "runners" ADD COLUMN "suspended_at" timestamp with time zone;
